@@ -283,11 +283,11 @@ export function ContactSection() {
               </p>
               <div className="mt-2 flex flex-wrap items-center gap-3">
                 <a
-                  href="mailto:sheva.ramdhan@student.unand.ac.id"
+                  href="mailto:sheva08.ramadhan@gmail.com"
                   className="inline-flex h-11 items-center gap-2 rounded-xl bg-cyan-500 px-5 text-sm font-semibold text-slate-950 shadow-[0_10px_28px_-6px_rgba(6,182,212,0.65)] transition hover:bg-cyan-400"
                 >
                   <Mail className="h-4 w-4" />
-                  <span>sheva.ramdhan@student.unand.ac.id</span>
+                  <span>sheva08.ramadhan@gmail.com</span>
                 </a>
               </div>
             </div>
@@ -296,7 +296,7 @@ export function ContactSection() {
               <div className="flex items-center gap-3">
                 <a
                   aria-label="Email Sheva"
-                  href="mailto:sheva.ramdhan@student.unand.ac.id"
+                  href="mailto:sheva08.ramadhan@gmail.com"
                   className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-400/25 bg-cyan-500/10 text-cyan-200 transition hover:border-cyan-300 hover:bg-cyan-500/20 hover:text-white"
                 >
                   <Mail className="h-5 w-5" />
@@ -319,7 +319,7 @@ export function ContactSection() {
                 </a>
                 <a
                   aria-label="LinkedIn Profile"
-                  href="https://linkedin.com"
+                  href="https://www.linkedin.com/in/sheva-ramadhan-903781321/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-500/10 text-amber-200 transition hover:border-amber-300 hover:bg-amber-500/20 hover:text-white"
@@ -336,7 +336,7 @@ export function ContactSection() {
               </div>
               <div>
                 <p className="text-sm font-semibold text-white">
-                  2026 © Sheva Ramdhan
+                  2026 © Sheva Ramadhan
                 </p>
                 <p className="mt-1 text-xs text-slate-400">
                   {isId

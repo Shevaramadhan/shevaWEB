@@ -17,7 +17,7 @@ export function HeroSection() {
     glowY: 50,
   });
 
-  const email = "sheva.ramdhan@student.unand.ac.id";
+  const email = "sheva08.ramadhan@gmail.com";
 
   const handleCopyEmail = async () => {
     try {
@@ -72,7 +72,7 @@ export function HeroSection() {
           <div className="flex flex-col gap-5">
             <p className="text-lg font-medium tracking-tight text-slate-300 sm:text-xl">
               {isId ? "Halo, saya" : "Hey, I’m"}{" "}
-              <span className="font-semibold text-white">Sheva Ramdhan</span>
+              <span className="font-semibold text-white">Sheva Ramadhan</span>
             </p>
 
             <h1 className="text-4xl font-extrabold leading-[1.03] tracking-tight text-white sm:text-5xl lg:text-[3.85rem]">
@@ -195,7 +195,7 @@ export function HeroSection() {
               <div className="relative h-full w-full overflow-hidden rounded-[20px] bg-[#050c1d]">
                 <img
                   src="/assets/profile/sheva.png"
-                  alt="Sheva Ramdhan"
+                  alt="Sheva Ramadhan"
                   className="h-full w-full scale-[1.15] object-cover object-[50%_42%] transition-transform duration-500 ease-out group-hover:scale-[1.19]"
                 />
                 <div

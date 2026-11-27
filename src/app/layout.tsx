@@ -27,9 +27,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SHEVA RAMDHAN | Web, Backend & Enterprise Systems",
+  title: "SHEVA RAMADHAN | Software Developer — Full-Stack & Backend Systems",
   description:
-    "Sheva Ramdhan. Mahasiswa Sistem Informasi Universitas Andalas yang berfokus pada pengembangan aplikasi web, rekayasa backend, dan arsitektur sistem enterprise.",
+    "Sheva Ramadhan. Mahasiswa S1 Sistem Informasi Universitas Andalas yang berfokus pada Software Development, aplikasi web full-stack, arsitektur backend API, dan analisis sistem.",
 };
 
 export default function RootLayout({

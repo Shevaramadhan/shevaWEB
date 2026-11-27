@@ -89,8 +89,8 @@ export function SkillsSection() {
         </div>
         <span className="eyebrow muted">
           {isId
-            ? "WEB · BACKEND · ENTERPRISE SYSTEMS"
-            : "WEB · BACKEND · ENTERPRISE SYSTEMS"}
+            ? "FULL-STACK WEB · BACKEND · SYSTEMS"
+            : "FULL-STACK WEB · BACKEND · SYSTEMS"}
         </span>
       </div>
 
@@ -450,7 +450,7 @@ export function SkillsSection() {
                 ? "CORE DEVELOPMENT STACK · DRAG OR HOVER"
                 : "CORE DEVELOPMENT STACK · DRAG OR HOVER"}
             </span>
-            <span className="eyebrow accent">13+ TECHNOLOGIES</span>
+            <span className="eyebrow accent">15+ TECHNOLOGIES</span>
           </div>
 
           <div className="space-y-3">

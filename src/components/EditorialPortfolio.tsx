@@ -59,7 +59,6 @@ const CATEGORIES = [
   "Full-Stack Web",
   "Backend API",
   "Enterprise Arch",
-  "Database",
 ];
 
 function Reveal({
@@ -370,7 +369,7 @@ function Header({
 
   return (
     <header className="site-header">
-      <a className="wordmark" href="#home" aria-label="Sheva Ramdhan, beranda">
+      <a className="wordmark" href="#home" aria-label="Sheva Ramadhan, beranda">
         SHEVA<span>®</span>
       </a>
 
@@ -396,17 +395,6 @@ function Header({
           <span className={isId ? "text-[#f2efeb]" : ""}>ID</span>
           <span>/</span>
           <span className={!isId ? "text-[#f2efeb]" : ""}>EN</span>
-        </button>
-
-        <button
-          type="button"
-          className="swarm-toggle"
-          onClick={triggerSwarmBuild}
-          aria-label="Putar animasi Agent Swarm Build"
-          title="Replay Agent Swarm Build"
-        >
-          <span className="text-[#3b82f6]">⚡</span>
-          <span>Agent Build</span>
         </button>
 
         <button
@@ -464,8 +452,10 @@ function Header({
 }
 
 function Hero({
+  featuredProject,
   onSelectProject,
 }: {
+  featuredProject?: PortfolioProject;
   onSelectProject: (p: PortfolioProject) => void;
 }) {
   const { lang } = useLanguage();
@@ -485,9 +475,9 @@ function Hero({
     <section id="home" className="hero" ref={ref}>
       <div className="hero-top">
         <span>
-          WEB &amp; BACKEND DEVELOPER
+          SOFTWARE DEVELOPER
           <br />
-          <span className="muted">ENTERPRISE INFORMATION SYSTEMS</span>
+          <span className="muted">FULL-STACK WEB &amp; BACKEND SYSTEMS</span>
         </span>
         <span className="availability">
           <i />
@@ -519,7 +509,7 @@ function Hero({
       >
         <img
           src="/assets/profile/sheva.png"
-          alt="Sheva Ramdhan mengenakan jas hitam"
+          alt="Sheva Ramadhan mengenakan jas hitam"
           width={792}
           height={1410}
           fetchPriority="high"
@@ -539,9 +529,9 @@ function Hero({
           SHEVA<span>.</span>
         </h1>
         <p className="hero-role">
-          WEB, BACKEND &amp;
+          SOFTWARE DEVELOPER ·
           <br />
-          ENTERPRISE SYSTEMS
+          FULL-STACK &amp; BACKEND
         </p>
         <p className="hero-description">
           {isId ? (
@@ -549,14 +539,14 @@ function Hero({
               Merancang arsitektur. Membangun sistem.
               <br />
               Mahasiswa Sistem Informasi Universitas Andalas yang fokus pada
-              aplikasi web full-stack, layanan backend, dan sistem enterprise.
+              Software Development, aplikasi web full-stack, dan arsitektur backend API.
             </>
           ) : (
             <>
               Designing architecture. Engineering systems.
               <br />
               Information Systems student at Universitas Andalas focused on
-              full-stack web apps, backend APIs, and enterprise systems.
+              Software Development, full-stack web apps, and scalable backend APIs.
             </>
           )}
         </p>
@@ -606,25 +596,25 @@ function Hero({
                 <>
                   PROYEK WEB &amp;
                   <br />
-                  ARSITEKTUR SISTEM
+                  SISTEM INFORMASI
                 </>
               ) : (
                 <>
-                  WEB &amp; SYSTEM
+                  PRODUCTION &amp;
                   <br />
-                  CASE STUDIES
+                  SYSTEM PROJECTS
                 </>
               )}
             </p>
           </div>
           <div>
             <span className="display">
-              13<span>+</span>
+              15<span>+</span>
             </span>
             <p>
               TECH STACK &amp;
               <br />
-              BACKEND TOOLS
+              DEV TOOLS
             </p>
           </div>
           <a href="#contact">
@@ -639,12 +629,12 @@ function Hero({
         <button
           type="button"
           className="reel-button"
-          onClick={() => onSelectProject(ARCHIVE_PROJECTS[0])}
+          onClick={() => onSelectProject(featuredProject || ARCHIVE_PROJECTS[0])}
         >
           <span className="play-circle">
             <Play size={12} fill="currentColor" />
           </span>
-          INSPECT ARCHITECTURE
+          INSPECT FEATURED WORK
           <span className="muted">WEB / API / SQL</span>
         </button>
         <span className="hero-scroll">
@@ -667,6 +657,7 @@ function ProjectCard({
 }) {
   const enabled = useContext(MotionContext);
   const images = getProjectImages(project);
+  const hasImage = images.length > 0;
 
   return (
     <motion.article
@@ -684,56 +675,72 @@ function ProjectCard({
     >
       <button
         type="button"
-        className="project-open"
+        className="project-open group"
         onClick={() => onOpen(project)}
         aria-label={`Lihat ${project.title}`}
       >
-        <div className="project-stage-preview">
-          {images.length > 0 && (
-            <>
-              <img
-                src={images[0]}
-                alt={project.title}
-                className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55 transition-transform duration-700"
-              />
-              <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060912]/95 via-[#080d1a]/75 to-[#060912]/80"
-                aria-hidden="true"
-              />
-            </>
-          )}
-
-          <div className="relative z-10 mt-4 flex items-center justify-between border-b border-white/10 pb-2.5">
-            <span className="text-[9px] font-bold tracking-widest text-[#60a5fa]">
-              SYSTEM BLUEPRINT // {project.year}
-            </span>
-            <span className="text-[9px] text-[#94a0b4]">{project.role}</span>
+        {hasImage ? (
+          <div className="absolute inset-0 overflow-hidden bg-[#0a101d]">
+            <img
+              src={images[0]}
+              alt={project.title}
+              loading="lazy"
+              className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050811]/92 via-[#050811]/18 to-[#050811]/30"
+              aria-hidden="true"
+            />
+            <div className="absolute inset-x-3.5 bottom-3 z-10 flex flex-wrap gap-1.5">
+              {project.stack.slice(0, 4).map((tech) => (
+                <span
+                  key={tech}
+                  className="border border-white/18 bg-[#050811]/82 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-[#e2e8f0] backdrop-blur-sm"
+                >
+                  {tech}
+                </span>
+              ))}
+              {project.stack.length > 4 && (
+                <span className="border border-[#3b82f6]/35 bg-[#0b1529]/85 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-[#93c5fd] backdrop-blur-sm">
+                  +{project.stack.length - 4}
+                </span>
+              )}
+            </div>
           </div>
-
-          <div className="relative z-10 my-auto py-3">
-            <p className="display text-2xl tracking-tight text-[#f2efeb] sm:text-3xl">
-              {project.title}
-            </p>
-            <p className="mt-2 font-mono text-[10px] tracking-wider text-[#60a5fa]">
-              {project.architecture}
-            </p>
-          </div>
-
-          <div className="relative z-10 flex flex-wrap gap-1.5">
-            {project.stack.map((tech) => (
-              <span
-                key={tech}
-                className="border border-white/12 bg-black/55 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-[#cbd5e1]"
-              >
-                {tech}
+        ) : (
+          <div className="project-stage-preview">
+            <div className="relative z-10 mt-4 flex items-center justify-between border-b border-white/10 pb-2.5">
+              <span className="text-[9px] font-bold tracking-widest text-[#60a5fa]">
+                SYSTEM BLUEPRINT // {project.year}
               </span>
-            ))}
+              <span className="text-[9px] text-[#94a0b4]">{project.role}</span>
+            </div>
+
+            <div className="relative z-10 my-auto py-3">
+              <p className="display text-2xl tracking-tight text-[#f2efeb] sm:text-3xl">
+                {project.title}
+              </p>
+              <p className="mt-2 font-mono text-[10px] tracking-wider text-[#60a5fa]">
+                {project.architecture}
+              </p>
+            </div>
+
+            <div className="relative z-10 flex flex-wrap gap-1.5">
+              {project.stack.map((tech) => (
+                <span
+                  key={tech}
+                  className="border border-white/12 bg-black/55 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-[#cbd5e1]"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
         <span className="project-type">{project.category}</span>
-        {images.length > 0 && (
-          <span className="absolute right-3.5 top-3.5 z-10 inline-flex items-center gap-1 border border-[#3b82f6]/40 bg-[#07090e]/85 px-2 py-1 text-[8.5px] font-bold uppercase tracking-wider text-[#93c5fd]">
+        {hasImage && (
+          <span className="absolute right-3.5 top-3.5 z-10 inline-flex items-center gap-1 border border-[#3b82f6]/45 bg-[#07090e]/85 px-2 py-1 text-[8.5px] font-bold uppercase tracking-wider text-[#93c5fd] backdrop-blur-sm">
             <ImageIcon size={10} /> {images.length}
           </span>
         )}
@@ -754,7 +761,7 @@ function ProjectCard({
         <span>
           <h3>{project.title}</h3>
           <span className="project-category">
-            {project.category} / {project.year}
+            {project.role} · {project.year}
           </span>
         </span>
         <ArrowUpRight size={20} />
@@ -774,7 +781,7 @@ function Portfolio({
   const isId = lang === "id";
   const [category, setCategory] = useState("Semua");
   const [query, setQuery] = useState("");
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(true);
 
   const results = projects.filter(
     (p) =>
@@ -965,8 +972,8 @@ function About() {
         </div>
         <p>
           {isId
-            ? "Saya Sheva Ramdhan, mahasiswa S1 Sistem Informasi di Universitas Andalas. Saya bekerja di titik temu antara pengembangan web full-stack, rekayasa backend, dan arsitektur enterprise — mengubah proses bisnis menjadi sistem digital yang terstruktur."
-            : "I’m Sheva Ramdhan, an Information Systems undergraduate at Universitas Andalas. I work at the intersection of full-stack web development, backend engineering, and enterprise architecture — turning complex workflows into structured digital systems."}
+            ? "Saya Sheva Ramadhan, mahasiswa S1 Sistem Informasi di Universitas Andalas. Saya berfokus pada Software Development, pengembangan web full-stack, arsitektur backend API, serta analisis sistem — mengubah kebutuhan nyata menjadi aplikasi digital yang terstruktur."
+            : "I’m Sheva Ramadhan, an Information Systems undergraduate at Universitas Andalas. I focus on Software Development, full-stack web applications, backend API architecture, and system analysis — turning real-world workflows into structured digital systems."}
         </p>
       </Reveal>
 
@@ -980,21 +987,21 @@ function About() {
 
           <div className="education-row">
             <strong>Universitas Andalas (UNAND)</strong>
-            <span>SEMESTER 5</span>
+            <span>SEMESTER 5 · GPA 3.45</span>
             <p>
               {isId
-                ? "S1 Sistem Informasi · Fakultas Teknologi Informasi (FTI). Fokus pada Rekayasa Perangkat Lunak & Sistem Enterprise."
-                : "B.Sc. in Information Systems · Faculty of Information Technology. Focus on Software Engineering & Enterprise Systems."}
+                ? "S1 Sistem Informasi · Fakultas Teknologi Informasi (FTI). Fokus pada Software Development, Basis Data & Analisis Sistem."
+                : "B.Sc. in Information Systems · Faculty of Information Technology. Focus on Software Development, Databases & System Analysis."}
             </p>
           </div>
 
           <div className="education-row">
-            <strong>SMAN 5 Tanjung Jabung Timur</strong>
-            <span>ALUMNI</span>
+            <strong>UKM Neo Telemetri UNAND</strong>
+            <span>WEB PROGRAMMING</span>
             <p>
               {isId
-                ? "Pendidikan menengah atas sebelum melanjutkan studi Sistem Informasi di Padang."
-                : "High school graduate prior to pursuing Information Systems in Padang."}
+                ? "Organizing Committee Staff (Sub-Divisi Web Programming) & Backend Mentor Open Recruitment 15."
+                : "Organizing Committee Staff (Web Programming Sub-Division) & Backend Mentor for Open Recruitment 15."}
             </p>
           </div>
 
@@ -1002,24 +1009,26 @@ function About() {
             <strong>Core Focus Areas</strong>
             <span>TRACK</span>
             <p>
-              Web Full-Stack · Backend REST API · Enterprise Architecture (BPMN
-              / UML)
+              Full-Stack Web · Backend REST API · System Analysis (SDLC / UML /
+              ERD) · Agentic AI Workflows
             </p>
           </div>
 
           <p className="eyebrow accent skills-heading">ENGINEERING TOOLKIT</p>
           <div className="skill-tags">
             {[
-              "Next.js",
               "TypeScript",
+              "React",
+              "Next.js",
               "Node.js",
               "Express.js",
-              "Golang",
-              "PostgreSQL",
-              "MongoDB",
+              "Prisma ORM",
+              "MySQL",
+              "Tailwind CSS",
+              "Strapi CMS",
               "Docker",
-              "BPMN & UML",
               "REST API",
+              "Agentic AI",
             ].map((s) => (
               <span key={s}>{s}</span>
             ))}
@@ -1078,7 +1087,7 @@ function About() {
               </>
             )}
           </blockquote>
-          <span className="handwriting">Sheva Ramdhan</span>
+          <span className="handwriting">Sheva Ramadhan</span>
           <div className="quote-bottom">
             LET’S BUILD
             <br />
@@ -1101,61 +1110,61 @@ function Journey() {
   const experiences = isId
     ? [
         {
-          date: "2026 · SEKARANG",
-          title: "Web & Backend Developer",
-          place: "Proyek Mandiri & Akademik Sistem Informasi",
-          text: "Merancang dan mengembangkan aplikasi web full-stack serta layanan RESTful API menggunakan Next.js, TypeScript, Node.js, Express, dan PostgreSQL/MongoDB — berfokus pada keandalan autentikasi, validasi skema, dan arsitektur modular.",
+          date: "DES 2025 · SEKARANG",
+          title: "Organizing Committee Staff (Web Programming Sub-Division)",
+          place: "UKM Neo Telemetri — Universitas Andalas",
+          text: "Aktif mengembangkan aplikasi web institusional dan organisasi, termasuk SAPS UNAND (Student Activities Performance System) dan Sistem Presensi Internal berbasis RFID untuk piket pengurus, serta berkolaborasi merancang RESTful API dan integrasi basis data relasional.",
         },
         {
-          date: "2025 – 2026",
-          title: "Enterprise Architecture & System Analyst",
-          place: "Departemen Sistem Informasi — Universitas Andalas",
-          text: "Memetakan proses bisnis organisasi menggunakan BPMN 2.0 dan UML, menyusun cetak biru arsitektur enterprise, serta merancang skema basis data relasional terintegrasi.",
+          date: "MEI 2026 – JUN 2026",
+          title: "Backend Mentor / Trainer (Open Recruitment 15)",
+          place: "UKM Neo Telemetri — Universitas Andalas",
+          text: "Menyusun modul pelatihan backend secara komprehensif serta membimbing calon anggota baru dalam memahami konsep arsitektur backend, pengembangan REST API, dan integrasi basis data relasional.",
         },
         {
-          date: "2024 – 2025",
-          title: "Backend & Database Programming",
-          place: "Fakultas Teknologi Informasi (FTI UNAND)",
-          text: "Membangun fondasi algoritma, struktur data, pemrograman berorientasi objek (C/C++, JavaScript, Python), serta perancangan kueri SQL relasional.",
+          date: "AGU 2024 · SEKARANG",
+          title: "Mahasiswa S1 Sistem Informasi (IPK 3.45/4.00)",
+          place: "Fakultas Teknologi Informasi — Universitas Andalas",
+          text: "Membangun fondasi pengembangan perangkat lunak, perancangan basis data relasional, analisis sistem (SDLC/UML/ERD), serta aktif berkompetisi di tingkat nasional (Finalis GEMASTIK XIX & Juara 2 Hackathon CORE3D 2026).",
         },
       ]
     : [
         {
-          date: "2026 · PRESENT",
-          title: "Web & Backend Developer",
-          place: "Independent & Academic Engineering Projects",
-          text: "Architecting and developing full-stack web applications and RESTful API services using Next.js, TypeScript, Node.js, Express, and PostgreSQL/MongoDB — focusing on authentication flows, schema validation, and modular architecture.",
+          date: "DEC 2025 · PRESENT",
+          title: "Organizing Committee Staff (Web Programming Sub-Division)",
+          place: "UKM Neo Telemetri — Universitas Andalas",
+          text: "Actively contribute to developing institutional and organizational web applications, including SAPS UNAND (Student Activities Performance System) and an RFID-based Internal Attendance System (Piket), collaborating on RESTful APIs and relational database design.",
         },
         {
-          date: "2025 – 2026",
-          title: "Enterprise Architecture & System Analyst",
-          place: "Department of Information Systems — Universitas Andalas",
-          text: "Mapping organizational workflows using BPMN 2.0 and UML, designing enterprise architecture blueprints, and structuring normalized relational database schemas.",
+          date: "MAY 2026 – JUN 2026",
+          title: "Backend Mentor / Trainer (Open Recruitment 15)",
+          place: "UKM Neo Telemetri — Universitas Andalas",
+          text: "Designed and authored comprehensive Backend Modules for Open Recruitment training sessions and mentored new members in backend architecture, REST API development, and relational database integration.",
         },
         {
-          date: "2024 – 2025",
-          title: "Backend & Database Programming",
-          place: "Faculty of Information Technology (FTI UNAND)",
-          text: "Built foundational algorithms, data structures, object-oriented applications (C/C++, JavaScript, Python), and relational SQL queries.",
+          date: "AUG 2024 · PRESENT",
+          title: "B.Sc. Information Systems Student (GPA 3.45/4.00)",
+          place: "Faculty of Information Technology — Universitas Andalas",
+          text: "Building core expertise in full-stack web engineering, relational database design, and system analysis (SDLC/UML/ERD), alongside national tech competitions (GEMASTIK XIX Finalist & 2nd Place Winner at Hackathon CORE3D 2026).",
         },
       ];
 
   const pillars = [
     {
       title: "Full-Stack Web Engineering",
-      sub: "Next.js · React · TypeScript",
+      sub: "TypeScript · React · Next.js · Vite",
     },
     {
       title: "Backend & RESTful APIs",
-      sub: "Node.js · Express · Golang",
+      sub: "Node.js · Express · Prisma ORM · Strapi",
     },
     {
-      title: "Enterprise Architecture",
-      sub: "BPMN 2.0 · UML · System Analysis",
+      title: "System Analysis & Architecture",
+      sub: "SDLC · UML · ERD · RBAC / ACL",
     },
     {
-      title: "Database & Infrastructure",
-      sub: "PostgreSQL · MongoDB · Docker",
+      title: "Database & Modern Workflow",
+      sub: "MySQL · Docker · Agentic AI Workflows",
     },
   ];
 
@@ -1252,7 +1261,7 @@ function Contact() {
     const body = encodeURIComponent(
       `Halo Sheva,\n\nSaya ${data.get("name")}.\nKategori: ${data.get("type")}\n\n${data.get("message")}`
     );
-    window.location.href = `mailto:sheva.ramdhan@student.unand.ac.id?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:sheva08.ramadhan@gmail.com?subject=${subject}&body=${body}`;
     setSent(true);
   };
 
@@ -1269,19 +1278,20 @@ function Contact() {
           <p>
             {isId ? (
               <>
-                Tertarik berdiskusi mengenai peluang magang software
-                engineering, pengembangan web &amp; backend, atau kolaborasi
-                sistem enterprise?
+                Tertarik berdiskusi mengenai peluang Kerja Praktik (KP) / magang
+                Software Development, pengembangan web full-stack &amp; backend,
+                atau kolaborasi sistem?
               </>
             ) : (
               <>
-                Interested in discussing software engineering internships, web
-                &amp; backend development, or enterprise system collaborations?
+                Interested in discussing software engineering internships,
+                full-stack web &amp; backend development, or system
+                collaborations?
               </>
             )}
           </p>
           <Magnetic
-            href="mailto:sheva.ramdhan@student.unand.ac.id"
+            href="mailto:sheva08.ramadhan@gmail.com"
             className="contact-cta"
           >
             <span className="round-arrow">
@@ -1292,11 +1302,11 @@ function Contact() {
         </Reveal>
 
         <Reveal className="contact-links" delay={0.1}>
-          <a href="mailto:sheva.ramdhan@student.unand.ac.id">
+          <a href="mailto:sheva08.ramadhan@gmail.com">
             <Mail />
             <span>
               <small>EMAIL</small>
-              sheva.ramdhan@student.unand.ac.id
+              sheva08.ramadhan@gmail.com
             </span>
             <ArrowUpRight size={16} />
           </a>
@@ -1315,14 +1325,14 @@ function Contact() {
           </a>
 
           <a
-            href="https://linkedin.com"
+            href="https://www.linkedin.com/in/sheva-ramadhan-903781321/"
             target="_blank"
             rel="noopener noreferrer"
           >
             <ExternalLink />
             <span>
               <small>LINKEDIN</small>
-              Sheva Ramdhan
+              Sheva Ramadhan
             </span>
             <ArrowUpRight size={16} />
           </a>
@@ -1338,10 +1348,10 @@ function Contact() {
 
         <Reveal className="contact-reel" delay={0.2}>
           <a
-            href="https://github.com/Shevaramadhan/shevaWEB"
+            href="https://github.com/Shevaramadhan"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Buka repositori GitHub Sheva Ramdhan"
+            aria-label="Buka repositori GitHub Sheva Ramadhan"
           >
             <div className="reel-screen">
               <span className="reel-screen-top">
@@ -1722,8 +1732,8 @@ function RecognitionAndGallery({
 
         <p>
           {isId
-            ? "Dokumentasi pencapaian lomba, penghargaan akademik Sistem Informasi, serta sertifikasi kompetensi teknis yang dapat diperbarui secara dinamis."
-            : "Documented competition milestones, Information Systems academic honors, and technical certifications dynamically managed via CMS."}
+            ? "Dokumentasi pencapaian kompetisi teknologi nasional serta sertifikasi kompetensi teknis di bidang basis data dan rekayasa perangkat lunak."
+            : "Documented national technology competition milestones and verified technical certifications in database design and modern software engineering."}
         </p>
 
         <div className="mt-5 flex flex-wrap items-center gap-4">
@@ -1749,14 +1759,6 @@ function RecognitionAndGallery({
               <ArrowUpRight size={17} />
             </button>
           )}
-          <a
-            href="/admin"
-            className="outline-button"
-            style={{ minHeight: "38px", padding: "8px 14px", fontSize: "10px" }}
-          >
-            {isId ? "KELOLA DI PANEL ADMIN" : "MANAGE IN ADMIN"}
-            <ArrowUpRight size={14} />
-          </a>
         </div>
       </Reveal>
 
@@ -2062,13 +2064,7 @@ export function EditorialPortfolio() {
   useEffect(() => {
     try {
       const params = new URLSearchParams(window.location.search);
-      const forceSwarm = params.get("swarm") === "1";
-      const alreadyPlayedInSession = sessionStorage.getItem(
-        "sheva_swarm_auto_played"
-      );
-
-      if (forceSwarm || !alreadyPlayedInSession) {
-        sessionStorage.setItem("sheva_swarm_auto_played", "1");
+      if (params.get("swarm") === "1") {
         const timer = window.setTimeout(() => {
           triggerSwarmBuild();
         }, 900);
@@ -2111,7 +2107,10 @@ export function EditorialPortfolio() {
         />
         <Header enabled={enabled} onToggleMotion={toggleMotion} />
         <main>
-          <Hero onSelectProject={setSelectedProject} />
+          <Hero
+            featuredProject={cmsData.projects[0]}
+            onSelectProject={setSelectedProject}
+          />
           <Portfolio
             projects={cmsData.projects}
             onSelectProject={setSelectedProject}
@@ -2131,27 +2130,20 @@ export function EditorialPortfolio() {
             SHEVA<span>®</span>
           </a>
           <span>
-            © 2026 SHEVA RAMDHAN · INFORMATION SYSTEMS, UNIVERSITAS ANDALAS.
+            © 2026 SHEVA RAMADHAN · INFORMATION SYSTEMS, UNIVERSITAS ANDALAS.
           </span>
           <div>
-            <a
-              href="/admin"
-              className="px-2 text-[9px] font-bold uppercase tracking-widest text-[#60a5fa] hover:text-white"
-              aria-label="Panel Admin CMS"
-            >
-              ADMIN
-            </a>
             <a
               href="https://github.com/Shevaramadhan"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="GitHub Sheva Ramdhan"
+              aria-label="GitHub Sheva Ramadhan"
             >
               <ExternalLink size={16} />
             </a>
             <a
-              href="mailto:sheva.ramdhan@student.unand.ac.id"
-              aria-label="Email Sheva Ramdhan"
+              href="mailto:sheva08.ramadhan@gmail.com"
+              aria-label="Email Sheva Ramadhan"
             >
               <Mail size={16} />
             </a>
